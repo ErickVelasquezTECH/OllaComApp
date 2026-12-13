@@ -85,7 +85,8 @@ fun RegisterContent() {
         ) {
             Image(
                 painter = painterResource(R.drawable.olla_comun),
-                contentDescription = "Logo de OllaComun")
+                contentDescription = "Logo de OllaComun",
+                modifier = Modifier.fillMaxWidth(0.7f))
             Text(
                 text = "Crear cuenta",
                 modifier = Modifier.fillMaxWidth(),
