@@ -21,6 +21,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -59,7 +61,7 @@ fun LoginContent() {
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
-                .background(Color(0xFFFFF7F7))
+                .background(Color(0xFFd6d3ce))
                 .padding(30.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -76,6 +78,7 @@ fun LoginContent() {
                 Text(
                     text = "Bienvenido",
                     style = TextStyle(
+                        color = Color(0xFF57744D),
                         fontSize = 25.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -148,14 +151,24 @@ fun LoginContent() {
                 modifier = Modifier.height(30.dp)
             )
             Text(
-                text = "¿Olvidaste tu contraseña?"
+                text = "¿Olvidaste tu contraseña?",
+                style = TextStyle(
+                    color = Color(0xFFb17259),
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 20.sp
+                )
+
             )
             Spacer(
                 modifier = Modifier.height(30.dp)
             )
             Button(
                 onClick = {},
-
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF57744D),
+                    contentColor = Color.White
+                )
                 ) {
                 Text(
                     text = "Iniciar sesión"
@@ -165,6 +178,7 @@ fun LoginContent() {
                 modifier = Modifier.height(30.dp)
             )
             Row(
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = "¿No tienes cuenta?"
@@ -173,7 +187,10 @@ fun LoginContent() {
                     modifier = Modifier.width(18.dp)
                 )
                 Text(
-                    text = "Crear cuenta"
+                    text = "Crear cuenta",
+                    style = TextStyle(
+                        color = Color(0xFFb17259)
+                    )
                 )
             }
 
