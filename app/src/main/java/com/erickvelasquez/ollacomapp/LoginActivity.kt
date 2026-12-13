@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Email
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -93,9 +98,18 @@ fun LoginContent() {
                 value = texto,
                 onValueChange = {},
                 placeholder = {
-                    Text(
-                        text = "Correo Electrónico"
-                    )
+                    Row() {
+                        Icon(
+                            imageVector = Icons.Outlined.Email,
+                            contentDescription = "Icono de correo"
+                        )
+                        Spacer(
+                            modifier = Modifier.width(15.dp)
+                        )
+                        Text(
+                            text = "Correo Electrónico"
+                        )
+                    }
                 },
                 singleLine = true,
 
@@ -109,9 +123,21 @@ fun LoginContent() {
                 value = "",
                 onValueChange = {},
                 placeholder = {
-                    Text(
-                        text = "Contraseña"
-                    )
+                    Row() {
+
+                        Icon(
+                            imageVector = Icons.Outlined.Lock,
+                            contentDescription = "Icono de candado contraseña"
+                        )
+                        Spacer(
+                            modifier = Modifier.width(15.dp)
+                        )
+
+                        Text(
+                            text = "Contraseña"
+                        )
+                    }
+
                 },
                 singleLine = true,
 
