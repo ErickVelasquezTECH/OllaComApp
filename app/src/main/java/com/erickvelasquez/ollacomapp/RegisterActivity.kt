@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,8 @@ import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -70,6 +73,8 @@ fun RegisterContent() {
     var passwordVisible by remember { mutableStateOf(false) }
     var repeatedPasswordVisible by remember { mutableStateOf(false) }
     var registerButtonPressed by remember { mutableStateOf(false) }
+    var termsAccepted by remember { mutableStateOf(false) }
+    val termsError = registerButtonPressed && !termsAccepted
     val passwordsDoNotMatch = password.isNotBlank() &&
         repeatedPassword.isNotBlank() && password != repeatedPassword
 
@@ -129,7 +134,7 @@ fun RegisterContent() {
                             contentDescription = "Icono correo"
                         )
                         Spacer(modifier = Modifier.width(15.dp))
-                        Text("Correo Electrónico")
+                        Text("Correo Electrónico*")
                     }
                 },
                 singleLine = true,
@@ -169,7 +174,7 @@ fun RegisterContent() {
                             contentDescription = null
                         )
                         Spacer(modifier = Modifier.width(15.dp))
-                        Text("Contraseña")
+                        Text("Contraseña*")
                     }
                 },
                 singleLine = true,
@@ -202,12 +207,30 @@ fun RegisterContent() {
                         )
                     }
                 },
-                placeholder = { Text("Repetir contraseña") },
+                placeholder = { Text("Repetir contraseña*") },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Checkbox(
+                    checked = termsAccepted,
+                    onCheckedChange = { termsAccepted = it },
+                    colors = CheckboxDefaults.colors(
+                        uncheckedColor = if (termsError) Color.Red else Color.Gray
+                    )
+                )
+                Text(
+                    text = "Acepto los términos y condiciones",
+                    modifier = Modifier.clickable { termsAccepted = !termsAccepted },
+                    color = if (termsError) Color.Red else Color.Black
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
 
             Button(
                 onClick = { registerButtonPressed = true },
@@ -226,7 +249,7 @@ fun RegisterContent() {
             }
             Spacer(modifier = Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("¿Ya tienes cuenta?")
+                Text("¿Tienes ya una cuenta?")
                 TextButton(onClick = {}) {
                     Text(
                         text = "Iniciar sesión",
