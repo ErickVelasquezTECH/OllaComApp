@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,7 +40,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -66,6 +66,7 @@ fun LoginContent() {
     var emailText by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var password by remember{mutableStateOf("")}
+    var loginButtonPressed by remember { mutableStateOf(false) }
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier
@@ -109,6 +110,7 @@ fun LoginContent() {
             TextField(
                 value = emailText,
                 onValueChange = {newEmailText -> emailText=newEmailText},
+                isError = loginButtonPressed && emailText.isBlank(),
                 placeholder = {
                     Row() {
                         Icon(
@@ -134,6 +136,7 @@ fun LoginContent() {
             TextField(
                 value = password,
                 onValueChange = { newPassword -> password=newPassword},
+                isError = loginButtonPressed && password.isBlank(),
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
                     val image = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff
@@ -142,7 +145,12 @@ fun LoginContent() {
                     ) {
                         Icon(
                             imageVector = image,
-                            contentDescription = null
+                            contentDescription =
+                                if (passwordVisible) {
+                                "Ocultar contraseña"
+                            } else {
+                                "Mostrar contraseña"
+                            }
                         )
                     }
                 },
@@ -170,21 +178,22 @@ fun LoginContent() {
             Spacer(
                 modifier = Modifier.height(30.dp)
             )
-            Text(
-                text = "¿Olvidaste tu contraseña?",
-                style = TextStyle(
-                    color = Color(0xFFb17259),
-                    fontWeight = FontWeight.Bold,
-                    textDecoration = TextDecoration.Underline,
-                    fontSize = 16.sp
+            TextButton(onClick = {}) {
+                Text(
+                    text = "¿Olvidaste tu contraseña?",
+                    style = TextStyle(
+                        color = Color(0xFFb17259),
+                        fontWeight = FontWeight.Bold,
+                        textDecoration = TextDecoration.Underline,
+                        fontSize = 16.sp
+                    )
                 )
-
-            )
+            }
             Spacer(
                 modifier = Modifier.height(30.dp)
             )
             Button(
-                onClick = {},
+                onClick = { loginButtonPressed = true },
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFF3f6552),
@@ -212,14 +221,16 @@ fun LoginContent() {
                 Spacer(
                     modifier = Modifier.width(18.dp)
                 )
-                Text(
-                    text = "Crear cuenta",
-                    style = TextStyle(
-                        color = Color(0xFFb17259),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
+                TextButton(onClick = {}) {
+                    Text(
+                        text = "Crear cuenta",
+                        style = TextStyle(
+                            color = Color(0xFFb17259),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     )
-                )
+                }
             }
 
         }
